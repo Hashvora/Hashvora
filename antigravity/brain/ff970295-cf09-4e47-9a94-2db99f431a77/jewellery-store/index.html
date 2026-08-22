@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HASHVORA | Luxury Fashion & Artificial Jewellery</title>
+  
+  <!-- Google Fonts: Luxury Serif & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Luxury Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. TOP ANNOUNCEMENT TICKER (Deep Black with Purple Glow) -->
+  <div class="announcement-bar">
+    <div class="ticker-content">
+      <span><i class="fa-solid fa-sparkles"></i> <strong>HASHVORA FESTIVE LUXE:</strong> Flat 15% OFF on Orders Above ₹1,499 | Use Code: <strong>SPARKLE15</strong></span>
+      <span class="divider">•</span>
+      <span><i class="fa-solid fa-truck-fast"></i> FREE Insured Shipping on All Orders Above ₹499</span>
+      <span class="divider">•</span>
+      <span><i class="fa-solid fa-shield-halved"></i> 18K Micro Gold Plated & 100% Skin-Safe (Anti-Tarnish)</span>
+      <span class="divider">•</span>
+      <span><i class="fa-solid fa-money-bill-wave"></i> Cash On Delivery (COD) Available Across India</span>
+    </div>
+  </div>
+
+  <!-- 2. MAIN HEADER (3-COLUMN: Search Left | Large HASHVORA Middle | Actions Right) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+      
+      <!-- LEFT SECTION: Search Bar & Mobile Trigger -->
+      <div class="header-left">
+        <button class="mobile-nav-toggle" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="header-search-wrapper">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search Bangles, Earrings, Rings, Naths..." autocomplete="off">
+            <button id="clearSearchBtn" class="clear-search-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          
+          <!-- Autocomplete Dropdown -->
+          <div class="search-dropdown" id="searchDropdown">
+            <div class="quick-tags">
+              <span class="tag-title">Popular Searches:</span>
+              <span class="search-tag" onclick="quickSearch('Kundan Choker')">Kundan Choker</span>
+              <span class="search-tag" onclick="quickSearch('Bangles')">Kadas & Bangles</span>
+              <span class="search-tag" onclick="quickSearch('Jhumka')">Earrings & Jhumkas</span>
+              <span class="search-tag" onclick="quickSearch('Nath')">Bridal Nose Ring</span>
+              <span class="search-tag" onclick="quickSearch('Solitaire Ring')">AD Rings</span>
+              <span class="search-tag" onclick="quickSearch('Anti-Tarnish')">Anti-Tarnish</span>
+            </div>
+            <div class="search-results-list" id="searchResultsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER SECTION: LARGER & REGAL HASHVORA LOGO -->
+      <div class="header-center">
+        <div class="brand-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+          <span class="logo-subtitle">HAUTE JOAILLERIE</span>
+          <h1 class="logo-title-large">HASH<span>VORA</span></h1>
+          <span class="logo-tagline">Artisanal Fashion & Bridal Jewels</span>
+        </div>
+      </div>
+
+      <!-- RIGHT SECTION: Action Buttons (Pincode, Care Guide, Wishlist, Cart) -->
+      <div class="header-right">
+        <div class="header-actions">
+          <!-- Pincode Check -->
+          <button class="action-btn pincode-btn" id="pincodeCheckBtn" title="Check Delivery Pincode">
+            <i class="fa-solid fa-location-dot"></i>
+            <span class="action-label" id="headerPincodeText">Pincode</span>
+          </button>
+
+          <!-- Care Guide -->
+          <button class="action-btn" id="careGuideBtn" title="Jewellery Care & Plating Tips">
+            <i class="fa-solid fa-gem"></i>
+            <span class="action-label">Care Guide</span>
+          </button>
+
+          <!-- Wishlist -->
+          <button class="action-btn wishlist-btn" id="wishlistTriggerBtn" title="View Wishlist">
+            <i class="fa-regular fa-heart"></i>
+            <span class="badge-count" id="wishlistCount">0</span>
+            <span class="action-label">Wishlist</span>
+          </button>
+
+          <!-- Cart / Bag Button -->
+          <button class="action-btn cart-btn" id="cartTriggerBtn" title="Shopping Bag">
+            <div class="cart-icon-wrapper">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="badge-count" id="cartCount">0</span>
+            </div>
+            <div class="cart-total-preview">
+              <span class="bag-text">Bag</span>
+              <span class="total-text" id="headerCartTotal">₹0</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3. LOWER CATEGORY MEGA MENU (Split: Left Categories & Right Categories below Logo) -->
+    <nav class="category-navbar" id="categoryNav">
+      <div class="category-nav-container">
+        
+        <!-- LEFT CATEGORIES: Earrings, Bangles, Rings, Nose Rings -->
+        <ul class="nav-links nav-links-left">
+          <li class="nav-item active" data-category="all" onclick="filterByCategory('all')">
+            <a href="#catalogSection"><i class="fa-solid fa-grid-2"></i> All Jewels</a>
+          </li>
+          <li class="nav-item" data-category="Earrings" onclick="filterByCategory('Earrings')">
+            <a href="#catalogSection">Earrings & Jhumkas <span class="hot-badge">Popular</span></a>
+          </li>
+          <li class="nav-item" data-category="Bangles" onclick="filterByCategory('Bangles')">
+            <a href="#catalogSection">Bangles & Kadas</a>
+          </li>
+          <li class="nav-item" data-category="Rings" onclick="filterByCategory('Rings')">
+            <a href="#catalogSection">Rings & Solitaires</a>
+          </li>
+          <li class="nav-item" data-category="Nose Rings" onclick="filterByCategory('Nose Rings')">
+            <a href="#catalogSection">Nose Rings & Naths <span class="new-badge">Trending</span></a>
+          </li>
+        </ul>
+
+        <!-- CENTER EMBELLISHMENT DIVIDER -->
+        <div class="nav-center-divider">
+          <i class="fa-solid fa-gem"></i>
+        </div>
+
+        <!-- RIGHT CATEGORIES: Necklaces, Maang Tikka, Payal, Anti-Tarnish -->
+        <ul class="nav-links nav-links-right">
+          <li class="nav-item" data-category="Necklaces" onclick="filterByCategory('Necklaces')">
+            <a href="#catalogSection">Necklaces & Chokers</a>
+          </li>
+          <li class="nav-item" data-category="Maang Tikka" onclick="filterByCategory('Maang Tikka')">
+            <a href="#catalogSection">Maang Tikka & Passa</a>
+          </li>
+          <li class="nav-item" data-category="Anklets" onclick="filterByCategory('Anklets')">
+            <a href="#catalogSection">Anklets & Payals</a>
+          </li>
+          <li class="nav-item highlight" data-category="Anti-Tarnish" onclick="filterByCraft('Anti-Tarnish')">
+            <a href="#catalogSection"><i class="fa-solid fa-droplet"></i> 18K Anti-Tarnish</a>
+          </li>
+        </ul>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- 4. LUXURY HERO BANNER CAROUSEL (Black & Royal Purple Gradients) -->
+  <section class="hero-section">
+    <div class="hero-slider" id="heroSlider">
+      
+      <!-- Slide 1: Bridal Kundan -->
+      <div class="hero-slide active" style="background-image: linear-gradient(to right, rgba(9, 9, 11, 0.92) 0%, rgba(46, 16, 101, 0.7) 50%, rgba(9, 9, 11, 0.3) 100%), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1920&q=80');">
+        <div class="hero-slide-content">
+          <span class="hero-tag"><i class="fa-solid fa-crown"></i> The Hashvora Royal Edit</span>
+          <h2 class="hero-title">Handcrafted Kundan & Polki Masterpieces</h2>
+          <p class="hero-desc">Indulge in royal bridal chokers, handcrafted openable kadas, and statement naths layered with 18K micro gold polish and emerald drops.</p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" onclick="filterByCategory('Necklaces')">Explore Bridal Sets <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="btn btn-secondary" onclick="filterByCategory('Bangles')">Shop Handcrafted Bangles</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: American Diamond Brilliance -->
+      <div class="hero-slide" style="background-image: linear-gradient(to right, rgba(9, 9, 11, 0.95) 0%, rgba(121, 40, 202, 0.65) 55%, rgba(9, 9, 11, 0.35) 100%), url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1920&q=80');">
+        <div class="hero-slide-content">
+          <span class="hero-tag"><i class="fa-solid fa-gem"></i> AAA+ Grade Cubic Zirconia</span>
+          <h2 class="hero-title">Shine Like Real Diamonds, Everyday</h2>
+          <p class="hero-desc">Brilliant solitaires, sparkling cocktail rings, tennis bracelets, and delicate drop earrings designed with rhodium & rose gold sheen.</p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" onclick="filterByCategory('Rings')">Explore Rings & Solitaires <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="btn btn-secondary" onclick="filterByCategory('Earrings')">Shop AD Earrings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: 18K Anti-Tarnish Daily Jewels -->
+      <div class="hero-slide" style="background-image: linear-gradient(to right, rgba(9, 9, 11, 0.94) 0%, rgba(76, 29, 149, 0.75) 50%, rgba(9, 9, 11, 0.35) 100%), url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1920&q=80');">
+        <div class="hero-slide-content">
+          <span class="hero-tag"><i class="fa-solid fa-droplet"></i> Waterproof & Sweatproof</span>
+          <h2 class="hero-title">18K Anti-Tarnish Everyday Wear</h2>
+          <p class="hero-desc">Hypoallergenic, skin-safe, and perfume-resistant everyday chains, sleek cuffs, hoops, and minimalist rings made for modern women.</p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" onclick="filterByCraft('Anti-Tarnish')">Shop Everyday Luxury <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="btn btn-secondary" onclick="filterByCategory('Nose Rings')">Explore Nose Pins</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Slider Controls -->
+    <div class="slider-nav">
+      <button class="slider-btn prev" id="sliderPrevBtn" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="slider-dots" id="sliderDots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+      </div>
+      <button class="slider-btn next" id="sliderNextBtn" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- 5. TRUST & GUARANTEE PILLARS -->
+  <section class="trust-bar-section">
+    <div class="trust-container">
+      <div class="trust-card">
+        <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="trust-info">
+          <h4>18K Micro Gold Polish</h4>
+          <p>Long lasting shine with anti-tarnish coating</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="fa-solid fa-leaf"></i></div>
+        <div class="trust-info">
+          <h4>100% Skin-Friendly</h4>
+          <p>Hypoallergenic, Lead & Nickel free brass alloy</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+        <div class="trust-info">
+          <h4>Cash On Delivery (COD)</h4>
+          <p>Pay when your jewels arrive at your doorstep</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+        <div class="trust-info">
+          <h4>7-Day Hassle-Free Exchange</h4>
+          <p>Easy exchanges and transit damage insurance</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CIRCULAR LUXURY CATEGORY AVATARS -->
+  <section class="category-circles-section">
+    <div class="section-header text-center">
+      <span class="sub-heading">CURATED SELECTION</span>
+      <h2 class="main-heading">Shop By Jewellery Category</h2>
+      <div class="heading-underline"></div>
+    </div>
+
+    <div class="category-circles-container">
+      
+      <!-- Earrings -->
+      <div class="category-bubble" onclick="filterByCategory('Earrings')">
+        <div class="bubble-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=400&q=80" alt="Earrings">
+          <span class="count-pill">60+ Designs</span>
+        </div>
+        <h3>Earrings & Jhumkas</h3>
+      </div>
+
+      <!-- Bangles & Kadas -->
+      <div class="category-bubble" onclick="filterByCategory('Bangles')">
+        <div class="bubble-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1611591475168-98444e2bfa7c?auto=format&fit=crop&w=400&q=80" alt="Bangles">
+          <span class="count-pill">45+ Designs</span>
+        </div>
+        <h3>Bangles & Kadas</h3>
+      </div>
+
+      <!-- Rings -->
+      <div class="category-bubble" onclick="filterByCategory('Rings')">
+        <div class="bubble-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=400&q=80" alt="Rings">
+          <span class="count-pill">50+ Designs</span>
+        </div>
+        <h3>Rings & Solitaires</h3>
+      </div>
+
+      <!-- Nose Rings & Pins -->
+      <div class="category-bubble" onclick="filterByCategory('Nose Rings')">
+        <div class="bubble-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80" alt="Nose Rings">
+          <span class="count-pill">30+ Designs</span>
+        </div>
+        <h3>Nose Rings & Naths</h3>
+      </div>
+
+      <!-- Necklaces & Chokers -->
+      <div class="category-bubble" onclick="filterByCategory('Necklaces')">
+        <div class="bubble-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80" alt="Necklaces">
+          <span class="count-pill">55+ Designs</span>
+        </div>
+        <h3>Necklaces & Chokers</h3>
+      </div>
+
+      <!-- Maang Tikka & Passa -->
+      <div class="category-bubble" onclick="filterByCategory('Maang Tikka')">
+        <div class="bubble-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=400&q=80" alt="Maang Tikka">
+          <span class="count-pill">25+ Designs</span>
+        </div>
+        <h3>Maang Tikka & Passa</h3>
+      </div>
+
+      <!-- Anklets & Payals -->
+      <div class="category-bubble" onclick="filterByCategory('Anklets')">
+        <div class="bubble-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=400&q=80" alt="Anklets">
+          <span class="count-pill">20+ Designs</span>
+        </div>
+        <h3>Anklets & Payals</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. MAIN CATALOG & SMART FILTER SECTION -->
+  <section class="catalog-section" id="catalogSection">
+    <div class="catalog-container">
+      
+      <!-- Left Filter Sidebar -->
+      <aside class="filter-sidebar" id="filterSidebar">
+        <div class="sidebar-header">
+          <h3><i class="fa-solid fa-sliders"></i> Filter Jewels</h3>
+          <button class="reset-filters-btn" id="resetFiltersBtn" onclick="resetAllFilters()">Reset All</button>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Jewellery Type</h4>
+          <div class="filter-options" id="categoryFilterOptions">
+            <label class="filter-checkbox"><input type="checkbox" name="catFilter" value="Earrings" onchange="applyFilters()"> Earrings & Jhumkas</label>
+            <label class="filter-checkbox"><input type="checkbox" name="catFilter" value="Bangles" onchange="applyFilters()"> Bangles & Kadas</label>
+            <label class="filter-checkbox"><input type="checkbox" name="catFilter" value="Rings" onchange="applyFilters()"> Rings & Solitaires</label>
+            <label class="filter-checkbox"><input type="checkbox" name="catFilter" value="Nose Rings" onchange="applyFilters()"> Nose Rings & Naths</label>
+            <label class="filter-checkbox"><input type="checkbox" name="catFilter" value="Necklaces" onchange="applyFilters()"> Necklaces & Chokers</label>
+            <label class="filter-checkbox"><input type="checkbox" name="catFilter" value="Maang Tikka" onchange="applyFilters()"> Maang Tikka & Passa</label>
+            <label class="filter-checkbox"><input type="checkbox" name="catFilter" value="Anklets" onchange="applyFilters()"> Anklets & Payal</label>
+          </div>
+        </div>
+
+        <!-- Craft / Style Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Craft & Style</h4>
+          <div class="filter-options">
+            <label class="filter-checkbox"><input type="checkbox" name="craftFilter" value="Kundan" onchange="applyFilters()"> Kundan & Polki Work</label>
+            <label class="filter-checkbox"><input type="checkbox" name="craftFilter" value="American Diamond" onchange="applyFilters()"> American Diamond (CZ)</label>
+            <label class="filter-checkbox"><input type="checkbox" name="craftFilter" value="Temple" onchange="applyFilters()"> Antique Temple Finish</label>
+            <label class="filter-checkbox"><input type="checkbox" name="craftFilter" value="Anti-Tarnish" onchange="applyFilters()"> 18K Anti-Tarnish Daily</label>
+            <label class="filter-checkbox"><input type="checkbox" name="craftFilter" value="Meenakari" onchange="applyFilters()"> Hand-Enamel Meenakari</label>
+          </div>
+        </div>
+
+        <!-- Stone Color Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Stone & Bead Color</h4>
+          <div class="color-filter-grid">
+            <button class="color-swatch-btn" data-color="Emerald Green" title="Emerald Green" style="background: #0E5C42;" onclick="toggleColorFilter('Emerald Green', this)"></button>
+            <button class="color-swatch-btn" data-color="Ruby Red" title="Ruby Red" style="background: #9B111E;" onclick="toggleColorFilter('Ruby Red', this)"></button>
+            <button class="color-swatch-btn" data-color="Royal Blue" title="Royal Blue" style="background: #1A365D;" onclick="toggleColorFilter('Royal Blue', this)"></button>
+            <button class="color-swatch-btn" data-color="Pearl White" title="Pearl White" style="background: #F4F0EA; border: 1px solid #CCC;" onclick="toggleColorFilter('Pearl White', this)"></button>
+            <button class="color-swatch-btn" data-color="Pastel Pink" title="Pastel Pink" style="background: #F8B4C4;" onclick="toggleColorFilter('Pastel Pink', this)"></button>
+            <button class="color-swatch-btn" data-color="Mint Green" title="Mint Green" style="background: #A8E6CF;" onclick="toggleColorFilter('Mint Green', this)"></button>
+            <button class="color-swatch-btn" data-color="Champagne" title="Champagne Gold" style="background: #EEDC9A;" onclick="toggleColorFilter('Champagne', this)"></button>
+          </div>
+          <div class="active-color-label" id="activeColorLabel"></div>
+        </div>
+
+        <!-- Plating Tone Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Plating Tone</h4>
+          <div class="filter-options">
+            <label class="filter-checkbox"><input type="checkbox" name="platingFilter" value="Yellow Gold" onchange="applyFilters()"> 18K Yellow Gold Plated</label>
+            <label class="filter-checkbox"><input type="checkbox" name="platingFilter" value="Rose Gold" onchange="applyFilters()"> Rose Gold Plated</label>
+            <label class="filter-checkbox"><input type="checkbox" name="platingFilter" value="Rhodium Silver" onchange="applyFilters()"> Rhodium / Silver Plated</label>
+            <label class="filter-checkbox"><input type="checkbox" name="platingFilter" value="Antique Gold" onchange="applyFilters()"> Matte Antique Gold</label>
+          </div>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="filter-group">
+          <h4 class="filter-title">Price Range</h4>
+          <div class="price-range-wrapper">
+            <div class="price-slider-values">
+              <span id="minPriceDisplay">₹299</span>
+              <span id="maxPriceDisplay">₹4,999</span>
+            </div>
+            <input type="range" id="priceRangeInput" min="299" max="5000" step="100" value="5000" oninput="updatePriceSlider(this.value)">
+          </div>
+        </div>
+
+        <!-- Special Preferences -->
+        <div class="filter-group">
+          <h4 class="filter-title">Special Preferences</h4>
+          <div class="filter-options">
+            <label class="filter-checkbox"><input type="checkbox" id="codOnlyFilter" onchange="applyFilters()"> <i class="fa-solid fa-hand-holding-dollar"></i> COD Available</label>
+            <label class="filter-checkbox"><input type="checkbox" id="freeDeliveryFilter" onchange="applyFilters()"> <i class="fa-solid fa-truck"></i> Free Shipping</label>
+            <label class="filter-checkbox"><input type="checkbox" id="bestsellerFilter" onchange="applyFilters()"> <i class="fa-solid fa-fire"></i> Bestsellers Only</label>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Right Catalog Main Area -->
+      <main class="catalog-main">
+        
+        <!-- Controls Bar -->
+        <div class="catalog-controls-bar">
+          <div class="catalog-header-info">
+            <h2 class="catalog-title" id="catalogTitle">All Hashvora Collections</h2>
+            <span class="product-count-text" id="productCountText">Showing 20 items</span>
+          </div>
+
+          <div class="controls-actions">
+            <!-- Mobile Filter Open Button -->
+            <button class="btn-mobile-filter" id="mobileFilterToggleBtn" onclick="toggleMobileFilter()">
+              <i class="fa-solid fa-filter"></i> Filters (<span id="mobileFilterCount">0</span>)
+            </button>
+
+            <!-- Sorting Dropdown -->
+            <div class="sort-wrapper">
+              <label for="sortSelect">Sort By:</label>
+              <select id="sortSelect" onchange="handleSortChange(this.value)">
+                <option value="featured">Featured & Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Customer Rating</option>
+                <option value="discount">Highest Discount</option>
+                <option value="new">New Arrivals</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Badges -->
+        <div class="active-filter-badges" id="activeFilterBadges"></div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon"><i class="fa-solid fa-gem fa-bounce"></i></div>
+          <h3>No Jewellery Found</h3>
+          <p>We couldn't find any designs matching your selected filters. Try clearing some filters or searching for something else.</p>
+          <button class="btn btn-primary" onclick="resetAllFilters()">Reset All Filters</button>
+        </div>
+
+      </main>
+
+    </div>
+  </section>
+
+  <!-- 8. OCCASION STYLING CARDS -->
+  <section class="occasion-section">
+    <div class="section-header text-center">
+      <span class="sub-heading">STYLE YOUR MOMENTS</span>
+      <h2 class="main-heading">Shop By Festive & Wedding Occasions</h2>
+      <div class="heading-underline"></div>
+    </div>
+
+    <div class="occasion-grid">
+      <div class="occasion-card" onclick="filterByOccasion('Bridal & Wedding')">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Bridal">
+        <div class="occasion-overlay">
+          <span class="occ-tag">The Royal Look</span>
+          <h3>Bridal & Wedding Sets</h3>
+          <p>Heavy Kundan chokers, matching naths, jhumkas, and royal hathphool.</p>
+          <span class="occ-link">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="occasion-card" onclick="filterByOccasion('Sangeet & Cocktail')">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Cocktail">
+        <div class="occasion-overlay">
+          <span class="occ-tag">Sparkling Glam</span>
+          <h3>Cocktail & Sangeet Nights</h3>
+          <p>American Diamond solitaire looks, rose gold tennis bracelets & chandeliers.</p>
+          <span class="occ-link">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="occasion-card" onclick="filterByOccasion('Mehendi & Haldi')">
+        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=600&q=80" alt="Haldi & Mehendi">
+        <div class="occasion-overlay">
+          <span class="occ-tag">Vibrant & Pastel</span>
+          <h3>Haldi, Mehendi & Pooja</h3>
+          <p>Floral meenakari pastel sets, pearl tikkas, and lightweight jhumkas.</p>
+          <span class="occ-link">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <div class="occasion-card" onclick="filterByOccasion('Daily Minimalist')">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" alt="Daily Wear">
+        <div class="occasion-overlay">
+          <span class="occ-tag">Waterproof & Chic</span>
+          <h3>Office & Daily Minimalist</h3>
+          <p>Anti-tarnish 18K layered chains, sleek openable cuffs, and nose studs.</p>
+          <span class="occ-link">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CUSTOMER REVIEWS & REAL BUYER PHOTOS -->
+  <section class="reviews-section">
+    <div class="section-header text-center">
+      <span class="sub-heading">LOVED BY 50,000+ WOMEN</span>
+      <h2 class="main-heading">Customer Love & Reviews</h2>
+      <div class="heading-underline"></div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="review-text">"I ordered the Royal Padmavati Kundan Set and matching Nath from HASHVORA for my brother's wedding. Everyone thought it was real gold and polki! The shine is unreal and it didn't itch at all."</p>
+        <div class="reviewer-meta">
+          <div class="reviewer-avatar">PS</div>
+          <div class="reviewer-details">
+            <strong>Priya Sharma</strong>
+            <span>Verified Buyer • Delhi</span>
+          </div>
+          <span class="verified-badge"><i class="fa-solid fa-circle-check"></i></span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="review-text">"The Hashvora American Diamond Solitaire Ring and Tennis Bracelet look 100% like real diamond jewellery. Been wearing the anti-tarnish chain daily for 2 months, polish is intact!"</p>
+        <div class="reviewer-meta">
+          <div class="reviewer-avatar">AK</div>
+          <div class="reviewer-details">
+            <strong>Ananya Kapoor</strong>
+            <span>Verified Buyer • Mumbai</span>
+          </div>
+          <span class="verified-badge"><i class="fa-solid fa-circle-check"></i></span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="review-text">"Got the openable Kundan Kadas and Pearl Jhumkas from Hashvora. Packaging in velvet box was so premium! Fast COD delivery within 3 days in Bangalore. Absolutely recommend."</p>
+        <div class="reviewer-meta">
+          <div class="reviewer-avatar">SM</div>
+          <div class="reviewer-details">
+            <strong>Sneha Menon</strong>
+            <span>Verified Buyer • Bengaluru</span>
+          </div>
+          <span class="verified-badge"><i class="fa-solid fa-circle-check"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col brand-col">
+        <h2 class="footer-logo">HASH<span>VORA</span></h2>
+        <p class="footer-tagline">India's premier destination for high-end artificial, Kundan, American Diamond, and 18K anti-tarnish fashion jewellery.</p>
+        <div class="contact-badges">
+          <div><i class="fa-solid fa-phone"></i> +91 98765 43210 (10 AM - 7 PM)</div>
+          <div><i class="fa-solid fa-envelope"></i> care@hashvora.com</div>
+          <div><i class="fa-brands fa-whatsapp"></i> WhatsApp Styling Assistant</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop Categories</h4>
+        <ul>
+          <li><a href="#catalogSection" onclick="filterByCategory('Earrings')">Earrings & Jhumkas</a></li>
+          <li><a href="#catalogSection" onclick="filterByCategory('Bangles')">Bangles & Kadas</a></li>
+          <li><a href="#catalogSection" onclick="filterByCategory('Rings')">Rings & Solitaires</a></li>
+          <li><a href="#catalogSection" onclick="filterByCategory('Nose Rings')">Nose Rings & Naths</a></li>
+          <li><a href="#catalogSection" onclick="filterByCategory('Necklaces')">Necklaces & Chokers</a></li>
+          <li><a href="#catalogSection" onclick="filterByCategory('Maang Tikka')">Maang Tikka & Passa</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#" onclick="openCareGuideModal()">Jewellery Care Guide</a></li>
+          <li><a href="#" onclick="openSizeGuideModal('ring')">Ring & Bangle Size Chart</a></li>
+          <li><a href="#" onclick="openPincodeModal()">Track Order & Delivery Check</a></li>
+          <li><a href="#">7-Day Return & Exchange Policy</a></li>
+          <li><a href="#">Anti-Tarnish Warranty Terms</a></li>
+          <li><a href="#">Shipping & COD FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col newsletter-col">
+        <h4>Join The Hashvora Club</h4>
+        <p>Subscribe for exclusive VIP access to new bridal launches and instant ₹200 OFF on your first purchase.</p>
+        <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+          <input type="email" placeholder="Enter your email address" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <div class="payment-trust-icons">
+          <i class="fa-brands fa-google-pay"></i>
+          <i class="fa-brands fa-cc-visa"></i>
+          <i class="fa-brands fa-cc-mastercard"></i>
+          <i class="fa-solid fa-money-bill-transfer"></i>
+          <i class="fa-solid fa-shield"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 HASHVORA Jewels Pvt. Ltd. All Rights Reserved. Ready for GoDaddy Domain & Web Hosting.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS & SLIDE-OVER DRAWERS ==================== -->
+
+  <!-- 1. SLIDING CART DRAWER -->
+  <div class="drawer-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+  <aside class="slide-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <h3><i class="fa-solid fa-bag-shopping"></i> Shopping Bag (<span id="cartDrawerCount">0</span>)</h3>
+      </div>
+      <button class="close-drawer-btn" onclick="closeCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Free Shipping Progress Threshold -->
+    <div class="free-shipping-bar-wrapper">
+      <div class="progress-info">
+        <span id="freeShippingText"><i class="fa-solid fa-truck"></i> Add ₹499 more for <strong>FREE Delivery</strong></span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="shippingProgressFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List Container -->
+    <div class="cart-items-container" id="cartItemsList"></div>
+
+    <!-- Cart Footer & Checkout Action -->
+    <div class="cart-footer" id="cartFooter">
+      <div class="coupon-box">
+        <div class="coupon-input-group">
+          <input type="text" id="couponInput" placeholder="Coupon Code (e.g. SPARKLE15)" uppercase>
+          <button id="applyCouponBtn" onclick="applyCouponCode()">Apply</button>
+        </div>
+        <div class="coupon-message" id="couponMessage"></div>
+      </div>
+
+      <div class="bill-breakdown">
+        <div class="bill-row">
+          <span>Items Subtotal:</span>
+          <span id="billSubtotal">₹0</span>
+        </div>
+        <div class="bill-row discount-row" id="billDiscountRow" style="display: none;">
+          <span>Promo Discount (<span id="appliedCouponName"></span>):</span>
+          <span id="billDiscount">-₹0</span>
+        </div>
+        <div class="bill-row">
+          <span>Shipping Charges:</span>
+          <span id="billShipping" class="free-text">FREE</span>
+        </div>
+        <div class="bill-row total-row">
+          <span>Total Payable:</span>
+          <span id="billGrandTotal">₹0</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-checkout" onclick="openCheckoutModal()">
+        Proceed to Secure Checkout <i class="fa-solid fa-lock"></i>
+      </button>
+
+      <div class="checkout-guarantee-badges">
+        <span><i class="fa-solid fa-shield-check"></i> 100% Secure Checkout</span>
+        <span><i class="fa-solid fa-hand-holding-dollar"></i> COD Available</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 2. SLIDING WISHLIST DRAWER -->
+  <div class="drawer-overlay" id="wishlistOverlay" onclick="closeWishlistDrawer()"></div>
+  <aside class="slide-drawer" id="wishlistDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <h3><i class="fa-regular fa-heart"></i> My Wishlist (<span id="wishlistDrawerCount">0</span>)</h3>
+      </div>
+      <button class="close-drawer-btn" onclick="closeWishlistDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="wishlist-items-container" id="wishlistItemsList"></div>
+  </aside>
+
+  <!-- 3. PRODUCT DETAIL & QUICK VIEW MODAL -->
+  <div class="modal-overlay" id="productDetailModal" onclick="handleModalBackdropClick(event, 'productDetailModal')">
+    <div class="modal-content product-modal-content">
+      <button class="modal-close-btn" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="product-modal-grid">
+        <!-- Left: Image Gallery -->
+        <div class="modal-gallery">
+          <div class="main-image-wrapper">
+            <img id="modalMainImg" src="" alt="Jewellery Design">
+            <span class="discount-pill" id="modalDiscountPill"></span>
+          </div>
+          <div class="modal-thumbnails" id="modalThumbnails"></div>
+        </div>
+
+        <!-- Right: Details -->
+        <div class="modal-info-col">
+          <div class="modal-category-tag" id="modalCategoryTag"></div>
+          <h2 class="modal-product-title" id="modalProductTitle"></h2>
+          
+          <div class="modal-rating-row">
+            <div class="stars" id="modalStars"></div>
+            <span class="rating-count" id="modalReviewCount"></span>
+            <span class="sku-text" id="modalSku"></span>
+          </div>
+
+          <div class="modal-price-box">
+            <span class="modal-current-price" id="modalPrice"></span>
+            <span class="modal-mrp-price" id="modalMrp"></span>
+            <span class="modal-savings-tag" id="modalSavings"></span>
+          </div>
+          <div class="tax-note">Inclusive of all taxes • Free Insured Delivery</div>
+
+          <div class="modal-option-group" id="modalColorOptionGroup">
+            <label class="option-label">Available Stone & Bead Color: <strong id="modalSelectedColorName">Emerald Green</strong></label>
+            <div class="modal-color-dots" id="modalColorDots"></div>
+          </div>
+
+          <div class="modal-option-group" id="modalSizeOptionGroup">
+            <div class="size-label-row">
+              <label class="option-label">Select Size / Fit:</label>
+              <button class="size-guide-link" onclick="openSizeGuideModal()"><i class="fa-solid fa-ruler"></i> Size Guide</button>
+            </div>
+            <div class="size-selector-pills" id="modalSizePills"></div>
+          </div>
+
+          <div class="jewel-specs-box">
+            <h4><i class="fa-solid fa-sparkles"></i> Jewellery Specifications</h4>
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Base Metal:</span>
+                <span class="spec-val" id="specBaseMetal">Premium Brass / Copper Alloy</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Plating:</span>
+                <span class="spec-val" id="specPlating">18K Micro Gold Polish</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Stone Type:</span>
+                <span class="spec-val" id="specStone">AAA+ Austrian Cubic Zirconia</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Finish:</span>
+                <span class="spec-val" id="specFinish">Anti-Tarnish & Hypoallergenic</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-actions-row">
+            <div class="qty-selector">
+              <button onclick="changeModalQty(-1)"><i class="fa-solid fa-minus"></i></button>
+              <span id="modalQtyVal">1</span>
+              <button onclick="changeModalQty(1)"><i class="fa-solid fa-plus"></i></button>
+            </div>
+
+            <button class="btn btn-primary btn-add-modal" id="modalAddToCartBtn" onclick="addCurrentModalToCart()">
+              <i class="fa-solid fa-bag-shopping"></i> Add To Bag
+            </button>
+
+            <button class="btn btn-wishlist-modal" id="modalWishlistBtn" onclick="toggleModalWishlist()">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+
+          <div class="pincode-inline-checker">
+            <div class="pincode-input-wrap">
+              <i class="fa-solid fa-location-dot"></i>
+              <input type="text" id="inlinePincodeInput" placeholder="Enter 6-digit Pincode" maxlength="6">
+              <button onclick="checkInlinePincode()">Check</button>
+            </div>
+            <div class="pincode-result" id="inlinePincodeResult"></div>
+          </div>
+
+          <div class="modal-footer-notes">
+            <span><i class="fa-solid fa-truck-fast"></i> Dispatched in 24 Hours</span>
+            <span><i class="fa-solid fa-shield-halved"></i> 6-Month Anti-Tarnish Warranty</span>
+            <span><i class="fa-solid fa-box-open"></i> Luxury Velvet Box Included</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModal" onclick="handleModalBackdropClick(event, 'checkoutModal')">
+    <div class="modal-content checkout-modal-content">
+      <button class="modal-close-btn" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="checkout-stepper">
+        <div class="step-item active" id="stepIndicator1">
+          <div class="step-num">1</div>
+          <span>Shipping Details</span>
+        </div>
+        <div class="step-line" id="stepLine1"></div>
+        <div class="step-item" id="stepIndicator2">
+          <div class="step-num">2</div>
+          <span>Payment Method</span>
+        </div>
+        <div class="step-line" id="stepLine2"></div>
+        <div class="step-item" id="stepIndicator3">
+          <div class="step-num">3</div>
+          <span>Confirmation</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: SHIPPING FORM -->
+      <div class="checkout-step-pane" id="checkoutStep1">
+        <h3 class="pane-title">Enter Delivery Address</h3>
+        <form id="shippingForm" onsubmit="handleShippingSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="shipName" placeholder="e.g. Priya Sharma" required>
+            </div>
+            <div class="form-group">
+              <label>Mobile Number (for COD updates) *</label>
+              <input type="tel" id="shipPhone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Flat / House No. / Street *</label>
+            <input type="text" id="shipAddress" placeholder="e.g. Flat 402, Royal Palms, MG Road" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>6-Digit Pincode *</label>
+              <input type="text" id="shipPincode" placeholder="e.g. 110001" maxlength="6" required oninput="handlePincodeAutoFill(this.value)">
+            </div>
+            <div class="form-group">
+              <label>City / District *</label>
+              <input type="text" id="shipCity" placeholder="e.g. New Delhi" required>
+            </div>
+            <div class="form-group">
+              <label>State *</label>
+              <input type="text" id="shipState" placeholder="e.g. Delhi" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Order Note / Gift Message (Optional)</label>
+            <input type="text" id="shipNote" placeholder="e.g. Please pack in extra gift wrap for anniversary">
+          </div>
+
+          <div class="pane-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeCheckoutModal()">Back to Cart</button>
+            <button type="submit" class="btn btn-primary">Continue to Payment <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 2: PAYMENT METHOD -->
+      <div class="checkout-step-pane" id="checkoutStep2" style="display: none;">
+        <h3 class="pane-title">Select Payment Mode</h3>
+        
+        <div class="order-summary-box">
+          <div class="summary-line">
+            <span>Delivering to: <strong id="summaryRecipient">Priya Sharma</strong></span>
+            <button class="edit-link" onclick="goToCheckoutStep(1)">Edit</button>
+          </div>
+          <div class="summary-line total">
+            <span>Total Payable Amount:</span>
+            <span class="highlight-price" id="checkoutPayableAmount">₹0</span>
+          </div>
+        </div>
+
+        <div class="payment-methods-grid">
+          <label class="payment-card-option selected">
+            <input type="radio" name="payMode" value="COD" checked onchange="handlePaymentModeChange('COD')">
+            <div class="pay-info">
+              <div class="pay-title">
+                <i class="fa-solid fa-money-bill-wave"></i> <strong>Cash On Delivery (COD)</strong>
+                <span class="popular-tag">Most Preferred</span>
+              </div>
+              <p>Pay cash or scan QR upon physical delivery to your doorstep. ₹0 COD fees.</p>
+            </div>
+          </label>
+
+          <label class="payment-card-option">
+            <input type="radio" name="payMode" value="UPI" onchange="handlePaymentModeChange('UPI')">
+            <div class="pay-info">
+              <div class="pay-title">
+                <i class="fa-solid fa-qrcode"></i> <strong>Instant UPI (GPay / PhonePe / Paytm / QR)</strong>
+              </div>
+              <p>Scan QR code or pay with any UPI app for instant confirmation.</p>
+            </div>
+          </label>
+
+          <label class="payment-card-option">
+            <input type="radio" name="payMode" value="CARD" onchange="handlePaymentModeChange('CARD')">
+            <div class="pay-info">
+              <div class="pay-title">
+                <i class="fa-solid fa-credit-card"></i> <strong>Credit / Debit Card / Net Banking</strong>
+              </div>
+              <p>All major Indian cards accepted with 256-bit bank encryption.</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="upi-simulator-box" id="upiSimulatorBox" style="display: none;">
+          <div class="upi-qr-frame">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=hashvora@upi&pn=HASHVORA_JEWELS" alt="UPI QR Code">
+            <p>Scan with Google Pay, PhonePe, Paytm, or BHIM</p>
+          </div>
+        </div>
+
+        <div class="pane-footer">
+          <button type="button" class="btn btn-secondary" onclick="goToCheckoutStep(1)">Back</button>
+          <button type="button" class="btn btn-primary" onclick="completeOrderPlacement()">
+            Place Order (<span id="placeOrderAmountText">₹0</span>) <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: CONFIRMATION -->
+      <div class="checkout-step-pane" id="checkoutStep3" style="display: none;">
+        <div class="success-screen">
+          <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <h2>Thank You! Your Order is Confirmed</h2>
+          <p class="success-sub">Order ID: <strong id="confirmedOrderId">HV-892410</strong></p>
+          <p>We've sent a WhatsApp & SMS confirmation with your live tracking link.</p>
+
+          <div class="invoice-summary-card">
+            <div class="invoice-header">
+              <div><strong>HASHVORA JEWELS</strong></div>
+              <div id="confirmedOrderDate">23 Aug 2026</div>
+            </div>
+            <div class="invoice-items" id="confirmedOrderItems"></div>
+            <div class="invoice-total-row">
+              <span>Total Paid / Payable via <strong id="confirmedPayMode">COD</strong>:</span>
+              <strong class="invoice-grand-total" id="confirmedGrandTotal">₹0</strong>
+            </div>
+          </div>
+
+          <div class="order-timeline">
+            <div class="timeline-step done">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Order Placed</span>
+            </div>
+            <div class="timeline-step">
+              <i class="fa-solid fa-box"></i>
+              <span>Packed in Velvet Box</span>
+            </div>
+            <div class="timeline-step">
+              <i class="fa-solid fa-truck-fast"></i>
+              <span>Dispatched via Bluedart</span>
+            </div>
+            <div class="timeline-step">
+              <i class="fa-solid fa-house"></i>
+              <span>Delivered (3-5 Days)</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" onclick="finishAndContinueShopping()">Continue Shopping <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5. CARE GUIDE MODAL -->
+  <div class="modal-overlay" id="careGuideModal" onclick="handleModalBackdropClick(event, 'careGuideModal')">
+    <div class="modal-content care-modal-content">
+      <button class="modal-close-btn" onclick="closeCareGuideModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="care-guide-header">
+        <span class="sub-heading">LONGEVITY & SHINE</span>
+        <h2>How To Care For Your Fashion Jewels</h2>
+        <p>Keep your 18K micro gold plating, Kundan, and American Diamond jewellery sparkling for years with these simple golden rules:</p>
+      </div>
+
+      <div class="care-rules-grid">
+        <div class="care-rule-card">
+          <div class="rule-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+          <h4>Put Jewels on Last</h4>
+          <p>Always spray perfume, hairspray, and body lotion <strong>before</strong> wearing your jewellery. Chemicals can react with the micron plating.</p>
+        </div>
+
+        <div class="care-rule-card">
+          <div class="rule-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+          <h4>Keep Away from Harsh Water</h4>
+          <p>Remove heavy bridal Kundan and Polki sets before swimming in chlorine or bathing. Our 18K anti-tarnish stainless steel daily line is 100% water-resistant.</p>
+        </div>
+
+        <div class="care-rule-card">
+          <div class="rule-icon"><i class="fa-solid fa-box-archive"></i></div>
+          <h4>Store in Airtight Pouches</h4>
+          <p>Store individual pieces in the airtight zip pouches and velvet box provided by HASHVORA to avoid scratching and oxidation.</p>
+        </div>
+
+        <div class="care-rule-card">
+          <div class="rule-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h4>Gentle Wipe after Wear</h4>
+          <p>Gently wipe your jewellery with a soft cotton or microfiber cloth to remove sweat and moisture before putting it back in the box.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. SIZE GUIDE MODAL -->
+  <div class="modal-overlay" id="sizeGuideModal" onclick="handleModalBackdropClick(event, 'sizeGuideModal')">
+    <div class="modal-content size-modal-content">
+      <button class="modal-close-btn" onclick="closeSizeGuideModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="size-guide-header">
+        <span class="sub-heading">PERFECT FIT</span>
+        <h2>Ring & Bangle Size Guide</h2>
+        <p>Find your accurate ring and bangle measurements easily at home:</p>
+      </div>
+
+      <div class="size-tables-container">
+        <div class="size-table-card">
+          <h4><i class="fa-solid fa-ring"></i> Indian Ring Size Chart</h4>
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Indian Size</th>
+                <th>Diameter (mm)</th>
+                <th>Circumference (mm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>10 (Small)</td><td>16.0 mm</td><td>50.2 mm</td></tr>
+              <tr><td>12 (Medium)</td><td>16.5 mm</td><td>51.8 mm</td></tr>
+              <tr><td>14 (Standard)</td><td>17.2 mm</td><td>54.0 mm</td></tr>
+              <tr><td>16 (Large)</td><td>18.0 mm</td><td>56.5 mm</td></tr>
+              <tr><td>18 (Extra Large)</td><td>18.5 mm</td><td>58.1 mm</td></tr>
+              <tr class="highlight-row"><td colspan="3">💡 Most of our rings feature an <strong>Adjustable Band</strong> to fit all sizes comfortably!</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="size-table-card">
+          <h4><i class="fa-solid fa-circle-notch"></i> Indian Bangle Size Chart</h4>
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Bangle Size</th>
+                <th>Diameter (Inches)</th>
+                <th>Diameter (mm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2-4 (Extra Small)</td><td>2.25"</td><td>57.2 mm</td></tr>
+              <tr><td>2-6 (Standard / Medium)</td><td>2.37"</td><td>60.3 mm</td></tr>
+              <tr><td>2-8 (Large)</td><td>2.50"</td><td>63.5 mm</td></tr>
+              <tr><td>2-10 (Extra Large)</td><td>2.62"</td><td>66.7 mm</td></tr>
+              <tr class="highlight-row"><td colspan="3">💡 Our Kadas feature a <strong>Side Screw / Openable Clasp</strong> for effortless wearing!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. PINCODE CHECKER MODAL -->
+  <div class="modal-overlay" id="pincodeModal" onclick="handleModalBackdropClick(event, 'pincodeModal')">
+    <div class="modal-content pincode-modal-content">
+      <button class="modal-close-btn" onclick="closePincodeModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="pincode-header">
+        <div class="pincode-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <h3>Check Delivery & COD Availability</h3>
+        <p>Enter your 6-digit Indian pincode to check estimated delivery dates and Cash on Delivery availability in your area.</p>
+      </div>
+
+      <div class="pincode-form">
+        <input type="text" id="modalPincodeInput" placeholder="Enter 6-digit Pincode (e.g. 110001)" maxlength="6">
+        <button class="btn btn-primary" onclick="verifyModalPincode()">Verify Pincode</button>
+      </div>
+      <div class="modal-pincode-result" id="modalPincodeResult"></div>
+    </div>
+  </div>
+
+  <!-- 8. FLOATING WHATSAPP ASSISTANT BUTTON -->
+  <a href="https://wa.me/919876543210?text=Hi%20HASHVORA,%20I%20want%20styling%20assistance%20for%20jewellery" target="_blank" class="whatsapp-floating-btn" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="wa-tooltip">Need Help? Chat on WhatsApp</span>
+  </a>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
